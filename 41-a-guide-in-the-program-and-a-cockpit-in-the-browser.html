@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A User Guide Inside the Program, and a Cockpit in the Browser &mdash; HYBRID Telescope Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="top-rule"></div>
+  <div class="section-label" data-i18n-html="masthead.section_label">Release &bull; v1.4.31 PRO</div>
+  <h1><a href="index.html">HYBRID Telescope Control &mdash; Engineering Notes</a></h1>
+</header>
+
+<div id="lang-switcher" class="lang-container" data-lang-switcher></div>
+
+<article class="article">
+  <div class="article-kicker" data-i18n-html="article.kicker">Release</div>
+  <h1 class="article-headline" data-i18n-html="article.headline">A User Guide Inside the Program, and a Cockpit in the Browser</h1>
+  <div class="article-deck" data-i18n-html="article.deck">Version 1.4.31 adds a guide of 24 chapters written against the program itself, a web cockpit for a phone or a tablet, weather read first from local sensors, a smarter autofocus, and three levels of spoken feedback.</div>
+  <div class="article-meta">
+    <span class="author" data-i18n-html="article.meta_author">By Bogdan</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_date">December 10, 2026</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_branch">DEV LOG &bull; v1.4.31 PRO</span>
+  </div>
+
+  <div class="article-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-box">
+      <h4 data-i18n-html="sidebar.title">The Guide</h4>
+      <div class="stat">24</div>
+      <div class="stat-label" data-i18n-html="sidebar.stat_label">chapters, from a first night to troubleshooting</div>
+      <p data-i18n-html="sidebar.stat_desc">Opened by the Guide button or F1, with search, licence badges and links that open the right tab. Every tab has a How to bar with its steps in order.</p>
+    </div>
+
+    <p data-i18n-html="body.p_1">Version 1.4.31, released on December 10, 2026, is about using the program at the telescope: a guide inside it, a way to drive it from another screen, and spoken messages that say what matters.</p>
+
+    <h2 data-i18n-html="body.h2_1">A Guide and a Cockpit</h2>
+
+    <p data-i18n-html="body.p_2">The Guide button, top right, or F1 opens a user guide written against the program itself: 24 chapters from a first night to troubleshooting, with search, licence badges and links that open the right tab. Every tab has a How to bar with its steps in order, and the information windows link to the guide. The remote web cockpit, for a phone, a tablet or another PC, shows the status, an emergency stop, the live image, GOTO with suggestions, an eight-way pad that moves the sky the way its buttons say, capture, focus with the V-curve, guiding, the planner, the observatory and tonight&rsquo;s sky.</p>
+
+    <p data-i18n-html="body.p_3">The whole program has a new look, with Glass and Night themes for every window &mdash; Night stays red for dark adaptation &mdash; and a start-up screen. The Moon Map shows the Moon as it looks tonight with its IAU names, and a GOTO to any of them.</p>
+
+    <h2 data-i18n-html="body.h2_2">Sensors First</h2>
+
+    <p data-i18n-html="body.p_4">Weather comes from local sensors first: an ASCOM ObservingConditions station when one is connected, then the mount&rsquo;s board, such as an OnStep board with a DHT22 or BME280 sensor read through its Alpaca driver; Open-Meteo adds the rest, or gives everything when there is no local sensor. The dew heaters in Auto follow the same order. While a mount or a dome is connected, the next two hours of the forecast are read every ten minutes, and the voice warns of rain within the hour, clouds coming over a clear sky or strong gusts; parking and closing before forecast rain is an option.</p>
+
+    <p data-i18n-html="body.p_5">Autofocus is one routine for the whole program and can be stopped at any time. It refocuses every N minutes and on a filter change, refocuses fast in five frames from the V-curve learned over past runs, works with relative focusers, and, without a temperature probe on the focuser, follows the weather station or the mount&rsquo;s temperature.</p>
+
+    <div class="pull-quote">
+      <span data-i18n-html="body.pull_quote_1">Alerts only, Brief or Detailed: the voice says what the observer has chosen to hear.</span>
+      <cite data-i18n-html="body.pull_cite_1">On the voice feedback levels</cite>
+    </div>
+
+    <h2 data-i18n-html="body.h2_3">What the Voice Says, and When</h2>
+
+    <p data-i18n-html="body.p_6">Spoken feedback has three levels. Alerts only keeps the safety alerts: mount link lost, unsafe weather, heavy clouds, a stop or a park not confirmed, dew. Brief adds the answers and the results from every source: sequence complete, autofocus, meridian flip, park, mosaic, stacking. Detailed also announces each saved frame and an astrophotography tip after a GOTO. The tips cover the 110 Messier objects, 42 Caldwell objects and 42 popular targets beyond those catalogues, such as the Horsehead or the Heart: size against the full Moon, a focal length that frames the object, filters, season and difficulty, in English and French.</p>
+
+    <p data-i18n-html="body.p_7">Voice is part of the Professional licence, and without it everything is shown as text; the Professional key is free for a limited time. A spoken stop also stops a GOTO or a park, a repeated stop is always heard, and a stop sent from the web or by voice keeps its dead-man safeguard until the mount confirms it.</p>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_1">In This Release</h4>
+        <p data-i18n-html="body.p_8">In-app guide and How to bars; remote web cockpit; Glass and Night themes; Moon Map; weather from local sensors first, with forecast warnings; one autofocus with fast refocus; three levels of spoken feedback; astrophotography tips for 194 objects.</p>
+      </div>
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_2">Where to Find It</h4>
+        <p data-i18n-html="body.p_9">The guide opens with F1 or the Guide button. The cockpit works on the local network, or through the internet tunnel, which always asks for the password. The chosen voice level is remembered.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer>
+  <p><a href="index.html" data-i18n="common.back_to_notes">Back to Engineering Notes</a> &bull; HYBRID Telescope Control &bull; hybrid-telescop-control.com</p>
+</footer>
+
+<script src="i18n.js"></script>
+</body>
+</html>

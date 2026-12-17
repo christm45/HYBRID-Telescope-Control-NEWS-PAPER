@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYBRID SKY: Our Own Planetarium in the Sky Chart Tab &mdash; HYBRID Telescope Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="top-rule"></div>
+  <div class="section-label" data-i18n-html="masthead.section_label">Sky Chart &bull; HYBRID SKY &bull; v1.4.32 PRO</div>
+  <h1><a href="index.html">HYBRID Telescope Control &mdash; Engineering Notes</a></h1>
+</header>
+
+<div id="lang-switcher" class="lang-container" data-lang-switcher></div>
+
+<article class="article">
+  <div class="article-kicker" data-i18n-html="article.kicker">Planetarium</div>
+  <h1 class="article-headline" data-i18n-html="article.headline">HYBRID SKY: Our Own Planetarium in the Sky Chart Tab</h1>
+  <div class="article-deck" data-i18n-html="article.deck">Since v1.4.32 the Sky Chart tab shows HYBRID SKY, a planetarium written for the program and fully offline: 605,992 stars, the Milky Way, deep-sky photographs, the Sun, the Moon and the planets, comets, asteroids and satellites, and a figure for each of the 88 constellations.</div>
+  <div class="article-meta">
+    <span class="author" data-i18n-html="article.meta_author">By Bogdan</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_date">December 16, 2026</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_branch">DEV LOG &bull; v1.4.32 PRO</span>
+  </div>
+
+  <div class="article-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-box">
+      <h4 data-i18n-html="sidebar.title">Stars</h4>
+      <div class="stat">605,992</div>
+      <div class="stat-label" data-i18n-html="sidebar.stat_label">stars to magnitude 10.5, from UCAC4 (USNO)</div>
+      <p data-i18n-html="sidebar.stat_desc">The magnitudes of the naked-eye stars come from Wikidata (CC0), with a median difference of 0.01 magnitude over 8,898 stars. Fainter stars are drawn as a light grain.</p>
+    </div>
+
+    <p data-i18n-html="body.p_1">HYBRID SKY was started on December 10, 2026 and became the program&rsquo;s sky chart six days later, in v1.4.32. Rendering is done by three.js, astronomical calculations by astronomy-engine and satellite positions by satellite.js, all three under the MIT licence; everything else is our own code. It needs nothing but its page and its data, so it works in a field with no connection.</p>
+
+    <h2 data-i18n-html="body.h2_1">Stars, Milky Way and Deep Sky</h2>
+
+    <p data-i18n-html="body.p_2">The stars come from UCAC4, the catalogue of the US Naval Observatory, whose terms allow it to be shipped with the program. Bright stars are saturated in UCAC4, so the magnitudes of the naked-eye stars come from Wikidata (CC0). The 3,138 stars with a Bayer or Flamsteed name are built the same way, the search resolves those names, and 173 named stars can be sent to the GOTO.</p>
+
+    <p data-i18n-html="body.p_3">The Milky Way is an ESO photograph by S. Brunier (CC BY 4.0), or a computed one. 332 photographs of deep-sky objects, from ESO, ESA/Hubble, NOIRLab and Wikimedia Commons, are placed on the sky by matching their stars against UCAC4, and 109 of the 110 Messier objects have one (M 32 appears in the photograph of M 31). Landscapes, including 360&deg; photo panoramas, equatorial and alt-az grids, the ecliptic, the meridian, the atmosphere and a Bortle sky complete the view.</p>
+
+    <h2 data-i18n-html="body.h2_2">The Solar System and the Satellites</h2>
+
+    <p data-i18n-html="body.p_4">The Moon is a textured sphere from NASA data, with its phase, terminator and libration, 1,515 IAU names and the landing sites. The planets are textured spheres oriented by the IAU elements; Jupiter shows its four large moons and Saturn its rings at their exact opening. 441 asteroids and the dwarf planets Ceres, Haumea, Eris and Makemake come from the IAU Minor Planet Center, and 25 comets that can be brighter than magnitude 14 before the end of 2028 from NASA/JPL; within 30 days of their epoch they agree with JPL Horizons to 3.4&Prime;. Ceres and Vesta become globes at high zoom, from the Dawn mission&rsquo;s maps. Artificial satellites come from fresh CelesTrak orbits: on the evening of December 16, 2026, the program loaded 10,702 of them.</p>
+
+    <div class="pull-quote">
+      <span data-i18n-html="body.pull_quote_1">A click on an object opens its sheet with GOTO; for a planet or a comet, the GOTO uses its position at the moment of the click.</span>
+      <cite data-i18n-html="body.pull_cite_1">On the object sheet</cite>
+    </div>
+
+    <h2 data-i18n-html="body.h2_3">Eighty-Eight Figures</h2>
+
+    <p data-i18n-html="body.p_5">The 88 constellations are drawn with their lines, names and 1930 IAU boundaries, and each has a figure: our own illustrations, all in the same silver-blue style and with the same transparency, placed on the stars of the constellation. The figures are &copy; HYBRID Telescope Control, all rights reserved. The whole chart follows the program&rsquo;s Glass and Night themes, Night in red for dark adaptation.</p>
+
+    <h2 data-i18n-html="body.h2_4">Part of the Program</h2>
+
+    <p data-i18n-html="body.p_6">The chart takes the site&rsquo;s elevation and time zone from the program. A click on an object opens its sheet with a GOTO button; for the Sun, the Moon, a planet, a comet or an asteroid the GOTO uses the position at the moment of the click, and TRACK follows a satellite through its pass. On a simulated mount, the GOTO bench put the reticle within 0 to 2.7&Prime; of stars, Messier and NGC/IC objects and planets on arrival. HYBRID SKY also makes the installation lighter: about 4.3&nbsp;GB on disk instead of 5.4&nbsp;GB, for a download of about 1.9&nbsp;GB.</p>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_1">In HYBRID SKY</h4>
+        <p data-i18n-html="body.p_7">605,992 stars; the Milky Way; 332 deep-sky photographs; the Moon with 1,515 names; textured planets; 441 asteroids, four dwarf planets and 25 comets; satellites from CelesTrak; 88 constellation figures; landscapes and grids; fully offline.</p>
+      </div>
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_2">Credits</h4>
+        <p data-i18n-html="body.p_8">Rendering three.js, calculations astronomy-engine, satellites satellite.js (MIT). Stars UCAC4 (USNO); magnitudes Wikidata (CC0); Milky Way ESO/S. Brunier (CC BY 4.0); photographs ESO, ESA/Hubble, NOIRLab (CC BY 4.0) and Wikimedia Commons; Moon NASA SVS; planets Solar System Scope (CC BY 4.0); minor bodies IAU MPC and NASA/JPL. Constellation figures &copy; HYBRID Telescope Control, all rights reserved.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer>
+  <p><a href="index.html" data-i18n="common.back_to_notes">Back to Engineering Notes</a> &bull; HYBRID Telescope Control &bull; hybrid-telescop-control.com</p>
+</footer>
+
+<script src="i18n.js"></script>
+</body>
+</html>

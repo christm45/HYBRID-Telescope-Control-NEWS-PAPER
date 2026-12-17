@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Control Outdoors: Accents, Wind, and a Voice That Needs No Internet &mdash; HYBRID Telescope Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="top-rule"></div>
+  <div class="section-label" data-i18n-html="masthead.section_label">Voice &bull; Outdoors &bull; v1.4.18&ndash;v1.4.25 PRO</div>
+  <h1><a href="index.html">HYBRID Telescope Control &mdash; Engineering Notes</a></h1>
+</header>
+
+<div id="lang-switcher" class="lang-container" data-lang-switcher></div>
+
+<article class="article">
+  <div class="article-kicker" data-i18n-html="article.kicker">Voice Control</div>
+  <h1 class="article-headline" data-i18n-html="article.headline">Voice Control Outdoors: Accents, Wind, and a Voice That Needs No Internet</h1>
+  <div class="article-deck" data-i18n-html="article.deck">From v1.4.18 to v1.4.25, voice control was built for a night outside: commands measured with 21 English accents and synthetic wind, spoken confirmations before anything that moves the mount, and 5,827 sentences recorded ahead of time so the program speaks even with no connection.</div>
+  <div class="article-meta">
+    <span class="author" data-i18n-html="article.meta_author">By Bogdan</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_date">November 19, 2026</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_branch">DEV LOG &bull; v1.4.18&ndash;v1.4.25 PRO</span>
+  </div>
+
+  <div class="article-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-box">
+      <h4 data-i18n-html="sidebar.title">On Target</h4>
+      <div class="stat">77&rarr;91&nbsp;%</div>
+      <div class="stat-label" data-i18n-html="sidebar.stat_label">of commands reaching the right target, on the bench</div>
+      <p data-i18n-html="sidebar.stat_desc">A star name heard as ordinary words is matched to the closest known name, and the program asks &ldquo;Did you mean Kochab?&rdquo; before the mount moves.</p>
+    </div>
+
+    <p data-i18n-html="body.p_1">Version 1.4.18 started from a simple question: how should voice commands work at the telescope, outdoors, with wind in the microphone and a speaker whose first language is not English? The commands were measured with 21 English accents and synthetic wind, and the work that followed went out in eight versions on November 18 and 19, 2026.</p>
+
+    <h2 data-i18n-html="body.h2_1">Asking Before Moving</h2>
+
+    <p data-i18n-html="body.p_2">Park, unpark, the meridian flip, the cover, the dome and the start of imaging are asked aloud, and answered by voice (yes or no, confirm or cancel) or by a click; 30 seconds of silence counts as a no. Manual moves can be spoken: north, south, east and west, or up, down, left and right on an alt-az mount, at four speeds, within safety limits &mdash; never across a pole or the zenith, below 5 degrees of altitude, or near the Sun.</p>
+
+    <div class="pull-quote">
+      <span data-i18n-html="body.pull_quote_1">A star name heard as ordinary words is matched to the closest name, and the mount moves only on a yes.</span>
+      <cite data-i18n-html="body.pull_cite_1">On &ldquo;Did you mean Kochab?&rdquo;</cite>
+    </div>
+
+    <h2 data-i18n-html="body.h2_2">Star Names, Heard Right</h2>
+
+    <p data-i18n-html="body.p_3">Speech recognition tends to turn a star name into ordinary English words. HYBRID matches such a phrase to the closest known name and asks, for example, &ldquo;Did you mean Kochab?&rdquo;; on the bench, the share of commands that reached the right target went from 77&nbsp;% to about 91&nbsp;%. 41 more named stars received coordinates, six aliases from the user&rsquo;s own recordings were added (v1.4.20), and v1.4.21 brought GOTO by Bayer or Flamsteed name (&ldquo;go to eta leonis&rdquo;, &ldquo;alpha librae&rdquo;, &ldquo;32 leonis&rdquo;) for 3,143 stars of the Yale Bright Star Catalogue.</p>
+
+    <h2 data-i18n-html="body.h2_3">A Voice That Works Without the Internet</h2>
+
+    <p data-i18n-html="body.p_4">Spoken replies use a Microsoft Edge neural voice, then gTTS, then the Windows voice. Since v1.4.19 the 5,827 sentences the program can say &mdash; confirmations, &ldquo;Going to M31&rdquo;, &ldquo;Did you mean Vega?&rdquo;, manual moves for every named object &mdash; are generated ahead of time and installed with the program, so the neural voice also speaks in a field with no connection. Sentences built from live values, such as a dew point or coordinates, use the Windows voice when offline.</p>
+
+    <p data-i18n-html="body.p_5">Since v1.4.24, every GOTO, whether started from the catalogue, the sky chart, the voice, the web page or Claude, says &ldquo;Going to&hellip;&rdquo; when it starts and &ldquo;Arrived at&hellip;&rdquo; when the mount stops. In v1.4.25 the program keeps its own spoken replies apart from the commands it listens to, and the sky chart&rsquo;s centre button follows the telescope smoothly until it is switched off. In Claude Desktop mode, Claude speaks its answers, and stops and manual moves run locally at once. Whisper small.en is the default model, with base.en as the alternative.</p>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_1">In These Versions</h4>
+        <p data-i18n-html="body.p_6">Spoken confirmations before the mount moves; manual moves by voice within safety limits; &ldquo;Did you mean&hellip;?&rdquo; for star names; GOTO by Bayer or Flamsteed name; a neural voice that works offline; the start and arrival of every GOTO announced.</p>
+      </div>
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_2">Where It Was Tried</h4>
+        <p data-i18n-html="body.p_7">The accent and wind figures come from the bench. The voice commands were then used on the mount on November 19, 2026: long and short GOTOs, manual moves and spoken announcements.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer>
+  <p><a href="index.html" data-i18n="common.back_to_notes">Back to Engineering Notes</a> &bull; HYBRID Telescope Control &bull; hybrid-telescop-control.com</p>
+</footer>
+
+<script src="i18n.js"></script>
+</body>
+</html>

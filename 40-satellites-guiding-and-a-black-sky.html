@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Following the ISS, a Second Guider, and a Black Sky in One Click &mdash; HYBRID Telescope Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="top-rule"></div>
+  <div class="section-label" data-i18n-html="masthead.section_label">Tracking &bull; Guiding &bull; Imaging &bull; v1.4.26&ndash;v1.4.30 PRO</div>
+  <h1><a href="index.html">HYBRID Telescope Control &mdash; Engineering Notes</a></h1>
+</header>
+
+<div id="lang-switcher" class="lang-container" data-lang-switcher></div>
+
+<article class="article">
+  <div class="article-kicker" data-i18n-html="article.kicker">Tracking &amp; Imaging</div>
+  <h1 class="article-headline" data-i18n-html="article.headline">Following the ISS, a Second Guider, and a Black Sky in One Click</h1>
+  <div class="article-deck" data-i18n-html="article.deck">Between November 19 and 29, 2026, five versions brought satellite tracking on alt-az mounts, the Theodolite Ultra guider driven from HYBRID, a new Guiding tab, a faster and cleaner image chain, and a guided tour of tonight&rsquo;s sky.</div>
+  <div class="article-meta">
+    <span class="author" data-i18n-html="article.meta_author">By Bogdan</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_date">November 29, 2026</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_branch">DEV LOG &bull; v1.4.26&ndash;v1.4.30 PRO</span>
+  </div>
+
+  <div class="article-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-box">
+      <h4 data-i18n-html="sidebar.title">Stacking a Session</h4>
+      <div class="stat">35&rarr;15&nbsp;min</div>
+      <div class="stat-label" data-i18n-html="sidebar.stat_label">for 563 colour frames, calibrated, aligned and stacked</div>
+      <p data-i18n-html="sidebar.stat_desc">Measured on a real session of 563 frames of NGC 2903 (4144&times;2822) on November 24, 2026, with the same memory use and a master within 0.005&nbsp;% of the sky noise of the previous method.</p>
+    </div>
+
+    <p data-i18n-html="body.p_1">The versions of late November are about what comes after the GOTO: following a moving target, guiding, and turning a night of frames into a clean image.</p>
+
+    <h2 data-i18n-html="body.h2_1">A Satellite Through Its Whole Pass</h2>
+
+    <p data-i18n-html="body.p_2">Since v1.4.26, the ISS, Tiangong, Hubble or a Starlink satellite can be followed through its whole pass on an alt-az mount: both axes are driven continuously at the satellite&rsquo;s speed, from fresh CelesTrak orbits. Tracking starts from the sky chart (TRACK), by voice (&ldquo;track the ISS&rdquo;) or from Claude. Since v1.4.27, the position that the web page and Claude read answers in well under a second, even during a GOTO.</p>
+
+    <h2 data-i18n-html="body.h2_2">Theodolite Ultra and the Guiding Tab</h2>
+
+    <p data-i18n-html="body.p_3">Theodolite Ultra, a guider made for alt-az mounts, is driven from HYBRID since v1.4.27: one button of the guiding panel starts it on HYBRID&rsquo;s own mount connection, through an ASCOM Alpaca client created once, so that the mount controller never has two masters; Loop, Guide, Stop, Dither, the error graph and the RMS then work from HYBRID as they do with PHD2. In v1.4.30 a new Guiding tab gathers a live status strip, the imaging and guide cameras side by side, the guide-error graph and per-axis gauges, then the steps as cards: mount, guide camera, plate solve and sync, and one guider chosen among PHD2, Theodolite Ultra and the built-in Kalman tracking. Automatic centring follows every GOTO.</p>
+
+    <div class="pull-quote">
+      <span data-i18n-html="body.pull_quote_1">One mount connection, created once, so that the mount controller never has two masters.</span>
+      <cite data-i18n-html="body.pull_cite_1">On driving Theodolite Ultra</cite>
+    </div>
+
+    <h2 data-i18n-html="body.h2_3">From Frames to a Clean Image</h2>
+
+    <p data-i18n-html="body.p_4">Since v1.4.28, Run All in post-processing models the background without following a galaxy&rsquo;s halo, balances the colour on the image&rsquo;s own stars when the Gaia archive cannot be reached, and clears the coloured blotches and grain of the sky with a multiscale noise reduction that keeps stars and galaxy detail. Stacking is twice as fast. In v1.4.29, RCD debayering, the method Siril uses, took the place of bilinear interpolation: on 58 real frames of NGC 2903, stars are 6&nbsp;% sharper, point sources gain 7&nbsp;% in signal-to-noise, and the noise is 40&nbsp;% less correlated. Catalogue photos are made from each object&rsquo;s own coordinates: DSS2 colour, centred, north up.</p>
+
+    <p data-i18n-html="body.p_5">Version 1.4.29 also brought a Tonight panel and a guided sky tour: the best planets and Messier and Caldwell objects from the user&rsquo;s site, with the Moon taken into account, and 300 spoken descriptions written for the ear, in English and in French. Version 1.4.30 brought a new remote access from a browser, with sign-in and hold-to-move buttons, MaxIm DL-style imaging tools (subframes, round-robin filters, sequence files, filter focus offsets, photometry with AAVSO reports), and a modern look for the whole window. STOP, Park and the emergency stop also stop centring, and a roof is opened only when its state is known.</p>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_1">In These Versions</h4>
+        <p data-i18n-html="body.p_6">Satellite tracking on alt-az mounts; Theodolite Ultra driven from HYBRID; a Guiding tab; a background model that ignores galaxy halos; stacking twice as fast; RCD debayering; catalogue photos centred on each object; a guided tour of tonight&rsquo;s sky; a closed loop that holds the mean of three plate solves (RMS halved on the simulator).</p>
+      </div>
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_2">Where It Was Measured</h4>
+        <p data-i18n-html="body.p_7">Stacking and debayering on real NGC 2903 sessions; satellite tracking and Theodolite guiding on the bench, with the mount controller on the table; the Guiding tab on the ASCOM OmniSimulator and with PHD2.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer>
+  <p><a href="index.html" data-i18n="common.back_to_notes">Back to Engineering Notes</a> &bull; HYBRID Telescope Control &bull; hybrid-telescop-control.com</p>
+</footer>
+
+<script src="i18n.js"></script>
+</body>
+</html>

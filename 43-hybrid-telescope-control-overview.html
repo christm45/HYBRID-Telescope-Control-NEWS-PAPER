@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HYBRID Telescope Control in December 2026: What It Does and How It Works &mdash; HYBRID Telescope Control</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="top-rule"></div>
+  <div class="section-label" data-i18n-html="masthead.section_label">Overview &bull; v1.4.33 PRO</div>
+  <h1><a href="index.html">HYBRID Telescope Control &mdash; Engineering Notes</a></h1>
+</header>
+
+<div id="lang-switcher" class="lang-container" data-lang-switcher></div>
+
+<article class="article">
+  <div class="article-kicker" data-i18n-html="article.kicker">Long-Form Feature</div>
+  <h1 class="article-headline" data-i18n-html="article.headline">HYBRID Telescope Control in December 2026: What It Does and How It Works</h1>
+  <div class="article-deck" data-i18n-html="article.deck">A Windows program for observing and astrophotography that answers by voice: plate solving, closed-loop tracking, guiding, imaging and stacking, an AI assistant through 52 tools, and its own planetarium. An overview of the program as it is in v1.4.33.</div>
+  <div class="article-meta">
+    <span class="author" data-i18n-html="article.meta_author">By Bogdan</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_date">December 16, 2026</span>
+    <span class="sep">&bull;</span>
+    <span data-i18n-html="article.meta_branch">OVERVIEW &bull; v1.4.33 PRO</span>
+  </div>
+
+  <div class="article-body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar-box">
+      <h4 data-i18n-html="sidebar.title">In Numbers</h4>
+      <div class="stat">52</div>
+      <div class="stat-label" data-i18n-html="sidebar.stat_label">MCP tools an AI assistant can call</div>
+      <p data-i18n-html="sidebar.stat_desc">About 19,000 catalogue objects, 605,992 stars in HYBRID SKY, two Kalman filters, two voice modes, and more than 2,000 automated tests.</p>
+    </div>
+
+    <p data-i18n-html="body.p_1">HYBRID Telescope Control is a Windows program for observing and astrophotography that can be driven by voice. It connects the mount, the cameras, the focuser and the observatory, points the telescope by plate solving, keeps the target centred with a closed tracking loop, stacks the night&rsquo;s frames, and shows the sky in its own planetarium. This overview describes the program as it is in v1.4.33.</p>
+
+    <h2 data-i18n-html="body.h2_1">Voice and AI</h2>
+
+    <p data-i18n-html="body.p_2">There are two voice modes. In Local Whisper mode, speech is transcribed on the PC by faster-whisper and understood by a grammar parser, with no internet connection. In Claude Desktop mode, the request goes to Claude, which drives the telescope through the Model Context Protocol: HYBRID registers one MCP server, telescope-control, with 52 tools. Replies are spoken by a Microsoft Edge neural voice prepared in advance, so that they also play offline, and anything that moves the mount is confirmed aloud first.</p>
+
+    <h2 data-i18n-html="body.h2_2">Pointing and Tracking</h2>
+
+    <p data-i18n-html="body.p_3">The mount is driven over ASCOM Alpaca, cameras and accessories through their ASCOM drivers, and Canon cameras directly. A GOTO is refined by plate solving, with ASTAP on the PC (1 to 3 seconds) or Astrometry.net as an alternative, then a sync. Polar alignment is a three-point plate-solve routine that gives the azimuth and altitude error and the direction to turn the knobs, and the Mount Modeling window builds a multi-star pointing model in the TPoint style (terms IH, CH, NP, MA, ME, ID, TF).</p>
+
+    <p data-i18n-html="body.p_4">Tracking is a closed loop: frames are plate-solved, a Kalman filter estimates the drift &mdash; a six-state linear filter on equatorial mounts, an eight-state extended filter on alt-az mounts &mdash; and the correction is sent through the mount&rsquo;s RA/Dec tracking rates, or as guide pulses for drivers that take pulses only. During each session the loop learns the mount&rsquo;s response on each axis, the noise of the plate solves, the direction of each axis and the periodic error over the worm period. On a real OnStep controller board driving an alt-az mount, with simulated plate solves, the loop held 0.9&ndash;1.1&Prime; RMS. Guiding can also be handed to PHD2 or Theodolite Ultra from the Guiding tab, and an alt-az mount can follow a satellite through its pass.</p>
+
+    <div class="pull-quote">
+      <span data-i18n-html="body.pull_quote_1">From the first GOTO to the stacked image, in one program that answers by voice.</span>
+      <cite data-i18n-html="body.pull_cite_1">The idea behind HYBRID</cite>
+    </div>
+
+    <h2 data-i18n-html="body.h2_3">From Frames to an Image</h2>
+
+    <p data-i18n-html="body.p_5">Imaging runs sequences with filters, dithering, autofocus and meridian flips, and the scheduler plans a night across several targets by priority and altitude. Stacking offers ten combination methods, five of which reject outliers (sigma clipping, winsorized, percentile, linear fit and GESD), drizzle with measured dither offsets, and RCD debayering for colour cameras. It works from disk in bands: a session of 564 frames of 4144&times;2822 pixels stacks in about 1&nbsp;GB of memory. Colour is calibrated photometrically against Gaia DR3, and Canon CR2 files are read by the program&rsquo;s own decoder, identical to LibRaw on every pixel of the real files it was compared with.</p>
+
+    <h2 data-i18n-html="body.h2_4">The Sky, the Weather and the Observatory</h2>
+
+    <p data-i18n-html="body.p_6">The Sky Chart tab is HYBRID SKY, the program&rsquo;s own offline planetarium. The catalogue holds about 19,000 objects, with a Tonight panel and a guided tour of the best of them. Weather comes from local sensors first &mdash; an ASCOM ObservingConditions station or the mount&rsquo;s own board &mdash; then from Open-Meteo, with spoken warnings when rain or clouds are forecast within two hours. Domes, roofs, covers, flat panels and switches are driven from the program, and a web cockpit offers the main controls on a phone or a tablet.</p>
+
+    <p data-i18n-html="body.p_7">The program is written mainly in C# (.NET Framework 4.8, WPF), with Python for voice recognition and some image-processing scripts, a small C++ library for coordinate and time calculations, an MCP server in .NET 8, and an NSIS installer. More than 2,000 automated C# tests run on every build, alongside the Python suites of the voice parser. Version 1.4.33 also starts faster on the first launch after an installation: the start-up check of the voice engine takes under a second.</p>
+
+    <div class="two-col">
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_1">In One Line</h4>
+        <p data-i18n-html="body.p_8">Voice, plate solving, closed-loop tracking, guiding, imaging, stacking and a planetarium, in one Windows program.</p>
+      </div>
+      <div class="col-card">
+        <h4 data-i18n-html="body.h4_2">Where to Start</h4>
+        <p data-i18n-html="body.p_9">The built-in guide (F1) walks through a first night in 24 chapters, and every tab has a How to bar with its steps in order. HYBRID is proprietary software; the Professional key is free for a limited time.</p>
+      </div>
+    </div>
+
+  </div>
+</article>
+
+<footer>
+  <p><a href="index.html" data-i18n="common.back_to_notes">Back to Engineering Notes</a> &bull; HYBRID Telescope Control &bull; hybrid-telescop-control.com</p>
+</footer>
+
+<script src="i18n.js"></script>
+</body>
+</html>
